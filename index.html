@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mole Robotics: prototipo de robot biomimético de apoyo al reconocimiento de minas terrestres, sin neutralización autónoma." />
+  <link rel="icon" type="image/webp" href="img/logo-mole.webp" />
+  <title>Mole Robotics — Detección subterránea inspirada en el topo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra de navegación superior -->
+  <header class="topbar">
+    <div class="brand" data-go="0" role="button" tabindex="0" aria-label="Ir a la portada">
+      <img src="img/logo-mole.webp" alt="Logo de Mole Robotics" class="brand-logo" />
+      <span class="brand-name">Mole Robotics</span>
+    </div>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <button class="nav-btn active" data-go="0" aria-current="page">Portada</button>
+      <button class="nav-btn" data-go="1">Problemática</button>
+      <button class="nav-btn" data-go="2">Entornos</button>
+      <button class="nav-btn" data-go="3">Solución</button>
+      <button class="nav-btn" data-go="4">Ficha</button>
+      <button class="nav-btn" data-go="5">Seguridad</button>
+      <button class="nav-btn" data-go="6">Contacto</button>
+    </nav>
+  </header>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Contenedor principal de diapositivas -->
+  <main class="deck" id="deck">
+
+    <div class="swipe-hint" id="swipeHint" aria-hidden="true">
+      <span class="swipe-hint-arrow">←</span>
+      <span class="swipe-hint-text">Arrastra o desliza para cambiar</span>
+      <span class="swipe-hint-arrow">→</span>
+    </div>
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide active" data-index="0">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill">PROTOTIPO DE APOYO · SIN NEUTRALIZACIÓN AUTÓNOMA</span>
+          <h1>La tierra guarda el peligro; nuestro ingenio, la solución.</h1>
+          <p class="lead">
+            Apoyo humanitario para localizar minas terrestres reduciendo la exposición humana.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="1">Ver la problemática →</button>
+            <button class="btn btn-outline" data-go="3">Cómo funciona</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="img/logo-mole.webp" alt="Logo de Mole Robotics" class="hero-logo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEMÁTICA GLOBAL -->
+    <section class="slide" data-index="1">
+      <div class="slide-inner">
+        <span class="pill">CONTEXTO GLOBAL</span>
+        <h2>Una amenaza persistente bajo el suelo</h2>
+        <p class="section-sub">
+          Datos clave sobre el impacto actual de las minas terrestres y artefactos explosivos improvisados (Landmine Monitor 2025).
+        </p>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-num">57+</div>
+            <div class="kpi-label">Países y territorios afectados</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-num">6.279</div>
+            <div class="kpi-label">Víctimas registradas en 2024</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-num">90 %</div>
+            <div class="kpi-label">Víctimas civiles en 2024</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-num">46 %</div>
+            <div class="kpi-label">Niños entre víctimas civiles con edad conocida</div>
+          </div>
+        </div>
+
+        <div class="card countries-box">
+          <h3>Países y zonas con alta afectación</h3>
+          <div class="country-tags">
+            <span class="tag"><img src="img/bandera-maynmar.jpeg" alt="Bandera de Myanmar" class="flag-icon" /> Myanmar</span>
+            <span class="tag"><img src="img/bandera-siria.jpeg" alt="Bandera de Siria" class="flag-icon" /> Siria</span>
+            <span class="tag"><img src="img/bandera-afganistan.jpeg" alt="Bandera de Afganistán" class="flag-icon" /> Afganistán</span>
+            <span class="tag"><img src="img/bandera-ucrania.jpeg" alt="Bandera de Ucrania" class="flag-icon" /> Ucrania</span>
+            <span class="tag"><img src="img/bandera-camboya.jpeg" alt="Bandera de Camboya" class="flag-icon" /> Camboya</span>
+            <span class="tag"><img src="img/bandera-colombia.jpeg" alt="Bandera de Colombia" class="flag-icon" /> Colombia</span>
+            <span class="tag"><img src="img/bandera-bosnia.jpeg" alt="Bandera de Bosnia y Herzegovina" class="flag-icon" /> Bosnia y Herzegovina</span>
+          </div>
+        </div>
+
+        <div class="note-bar">
+          <strong>Contexto:</strong> 105.640 minas antipersona destruidas en 2024; la cifra global exacta sigue sin estar disponible.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ENTORNOS Y COLECTIVOS (PESTAÑAS) -->
+    <section class="slide" data-index="2">
+      <div class="slide-inner">
+        <span class="pill">IMPACTO SOBRE EL TERRENO</span>
+        <h2>Entornos y colectivos afectados</h2>
+
+        <div class="tabs" role="tablist" aria-label="Entornos y colectivos">
+          <button class="tab-btn active" data-tab="entornos" role="tab" aria-selected="true" aria-controls="tab-entornos">Entornos afectados</button>
+          <button class="tab-btn" data-tab="colectivos" role="tab" aria-selected="false" aria-controls="tab-colectivos">Colectivos expuestos</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-entornos" role="tabpanel">
+          <div class="list-grid">
+            <div class="card"><h3>Campos agrícolas</h3><p>Terrenos fértiles inutilizados que frenan la producción local de alimentos.</p></div>
+            <div class="card"><h3>Bosques</h3><p>Zonas con vegetación densa donde la detección visual resulta inviable.</p></div>
+            <div class="card"><h3>Caminos rurales</h3><p>Rutas de acceso diarias a escuelas, mercados y centros de salud.</p></div>
+            <div class="card"><h3>Alrededores urbanos</h3><p>Periferias afectadas tras conflictos que ponen en riesgo a la población civil.</p></div>
+            <div class="card"><h3>Antiguas zonas militares</h3><p>Perímetros contaminados que requieren reconocimiento técnico previo.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-colectivos" role="tabpanel">
+          <div class="list-grid">
+            <div class="card"><h3>Niños</h3><p>El colectivo más vulnerable en juegos y desplazamientos cotidianos.</p></div>
+            <div class="card"><h3>Agricultores y ganaderos</h3><p>Exposición directa al trabajar o pastorear en terrenos rurales.</p></div>
+            <div class="card"><h3>Habitantes rurales</h3><p>Comunidades aisladas por la presencia de artefactos en sus rutas.</p></div>
+            <div class="card"><h3>Personal humanitario</h3><p>Equipos de apoyo logístico y sanitario que acceden a zonas de riesgo.</p></div>
+            <div class="card"><h3>Equipos de desminado</h3><p>Profesionales que requieren capas previas de reconocimiento seguro.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LA SOLUCIÓN (CARRUSEL 5 ÁREAS) -->
+    <section class="slide" data-index="3">
+      <div class="slide-inner">
+        <span class="pill">PROPUESTA TECNOLÓGICA</span>
+        <h2>La solución en 5 áreas</h2>
+        <p class="section-sub">Arrastra o desliza el carrusel —o usa las flechas— para recorrer cada subsistema de Mole Robotics.</p>
+
+        <div class="carousel">
+          <button class="car-arrow" id="carPrev" aria-label="Anterior área">←</button>
+          <div class="car-viewport" id="carViewport">
+            <div class="car-track" id="carTrack">
+              <div class="card car-card">
+                <span class="car-num">01 / 05</span>
+                <h3>Diseño físico</h3>
+                <p>Estructura compacta (30–50 cm) con carcasa estanca y extremidades delanteras inspiradas en el topo.</p>
+              </div>
+              <div class="card car-card">
+                <span class="car-num">02 / 05</span>
+                <h3>Detección</h3>
+                <p>Sensores orientados a localizar anomalías y objetos metálicos bajo la superficie sin manipular explosivos.</p>
+              </div>
+              <div class="card car-card">
+                <span class="car-num">03 / 05</span>
+                <h3>Comunicación</h3>
+                <p>Telemetría básica, posicionamiento y registro de coordenadas para trazar zonas sospechosas.</p>
+              </div>
+              <div class="card car-card">
+                <span class="car-num">04 / 05</span>
+                <h3>Seguridad</h3>
+                <p>Protocolo de detención automática ante anomalía y supervisión humana obligatoria en todo momento.</p>
+              </div>
+              <div class="card car-card">
+                <span class="car-num">05 / 05</span>
+                <h3>Objetivo</h3>
+                <p>Facilitar el trabajo de los equipos profesionales para acelerar la recuperación segura de terrenos.</p>
+              </div>
+            </div>
+          </div>
+          <button class="car-arrow" id="carNext" aria-label="Siguiente área">→</button>
+        </div>
+        <p class="car-status" id="carStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: FICHA TÉCNICA -->
+    <section class="slide" data-index="4">
+      <div class="slide-inner">
+        <span class="pill">ESPECIFICACIONES</span>
+        <h2>Ficha técnica del prototipo</h2>
+
+        <div class="table-wrap card">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Tipo</th>
+                <td>Robot biomimético de apoyo al reconocimiento</td>
+              </tr>
+              <tr>
+                <th>Longitud estimada</th>
+                <td>30 – 50 cm</td>
+              </tr>
+              <tr>
+                <th>Penetración física</th>
+                <td>5 – 6 cm en la capa superficial del terreno</td>
+              </tr>
+              <tr>
+                <th>Movilidad</th>
+                <td>Extremidades delanteras inspiradas en la excavación del topo</td>
+              </tr>
+              <tr>
+                <th>Control</th>
+                <td>Pendiente de definir (prioridad: supervisión remota segura)</td>
+              </tr>
+              <tr>
+                <th>Neutralización</th>
+                <td>No incluida — exclusivamente equipos profesionales externos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-bar amber-border">
+          <strong>Aclaración clave:</strong> Penetrar 5–6 cm en el terreno <em>no equivale</em> a la profundidad de detección, que depende del tipo de sensor empleado y de las características del suelo.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SEGURIDAD Y REFERENCIAS -->
+    <section class="slide" data-index="5">
+      <div class="slide-inner">
+        <span class="pill">VALIDACIÓN Y NORMATIVA</span>
+        <h2>Seguridad y referencias</h2>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Protocolos de seguridad</h3>
+            <ul class="clean-list">
+              <li>Supervisión humana obligatoria durante toda la operación.</li>
+              <li>Detención automática ante anomalías de movimiento o señal.</li>
+              <li>Validación inicial únicamente con objetivos inertes en entornos controlados.</li>
+              <li>Prohibida cualquier neutralización o manipulación autónoma.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Referencias internacionales</h3>
+            <p class="ref-hint">Abre cada bloque para ver qué significa la sigla y cómo aplica al proyecto.</p>
+            <div class="ref-accordion">
+              <details class="ref-item">
+                <summary>
+                  <span><strong>GICHD</strong> · Centro de Ginebra para el Desminado Humanitario</span>
+                </summary>
+                <p><em>Geneva International Centre for Humanitarian Demining.</em> Referente técnico internacional que reúne investigación, estándares operativos y formación para que las misiones de limpieza sean más seguras y eficaces.</p>
+              </details>
+              <details class="ref-item">
+                <summary>
+                  <span><strong>IMAS 03.40</strong> · Pruebas y evaluación de equipos</span>
+                </summary>
+                <p><em>International Mine Action Standards 03.40.</em> Marco de referencia que define cómo comprobar el rendimiento y la fiabilidad de un prototipo en campos de prueba controlados antes de pisar zona real.</p>
+              </details>
+              <details class="ref-item">
+                <summary>
+                  <span><strong>IMAS 03.10</strong> · Seguridad en acción contra minas</span>
+                </summary>
+                <p><em>International Mine Action Standards 03.10.</em> Conjunto de salvaguardas y gestión del riesgo centrado en minimizar la exposición humana, delimitar perímetros y proteger a las comunidades locales.</p>
+              </details>
+              <details class="ref-item">
+                <summary>
+                  <span><strong>WIPO</strong> · Propiedad intelectual y documentación técnica</span>
+                </summary>
+                <p><em>World Intellectual Property Organization.</em> Organismo clave para ordenar memorias, planos biomiméticos y registros de autoría, facilitando que el proyecto pueda compartirse o validarse con trazabilidad.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CONCLUSIÓN Y CONTACTO -->
+    <section class="slide" data-index="6">
+      <div class="slide-inner contact-slide">
+        <span class="pill">CIERRE DEL PROYECTO</span>
+        <h2>Conclusión y contacto</h2>
+        <p class="lead">
+          Mole Robotics demuestra que la biomímesis puede aportar una capa inicial de reconocimiento segura y trazable, siempre subordinada a la supervisión humana y a equipos especializados en desminado.
+        </p>
+
+        <div class="contact-buttons contact-expanders" id="contactExpanders">
+          <div class="contact-group">
+            <button
+              type="button"
+              class="btn btn-primary contact-trigger"
+              data-panel="panel-contact"
+              aria-expanded="false"
+              aria-controls="panel-contact"
+            >
+              Contáctanos
+            </button>
+            <div class="contact-collapse" id="panel-contact" aria-hidden="true">
+              <div class="contact-collapse-inner">
+                <div class="contact-panel">
+                  <a class="contact-bubble" href="https://mail.google.com/mail/?view=cm&fs=1&to=molerobotics@gmail.com&su=Consulta%20sobre%20Mole%20Robotics" target="_blank" rel="noopener noreferrer">
+                    Gmail
+                  </a>
+                  <a class="contact-bubble" href="https://outlook.live.com/mail/0/deeplink/compose?to=molerobotics@outlook.com&subject=Consulta%20sobre%20Mole%20Robotics" target="_blank" rel="noopener noreferrer">
+                    Outlook
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-group">
+            <button
+              type="button"
+              class="btn btn-primary contact-trigger"
+              data-panel="panel-social"
+              aria-expanded="false"
+              aria-controls="panel-social"
+            >
+              Redes sociales
+            </button>
+            <div class="contact-collapse" id="panel-social" aria-hidden="true">
+              <div class="contact-collapse-inner">
+                <div class="contact-panel">
+                  <a class="contact-bubble" href="https://www.youtube.com/channel/UC0je9korUFPjJxLH6Tup0mQ" target="_blank" rel="noopener noreferrer">
+                    YouTube
+                  </a>
+                  <a class="contact-bubble" href="https://www.instagram.com/mole_robotics/" target="_blank" rel="noopener noreferrer">
+                    Instagram
+                  </a>
+                  <a class="contact-bubble" href="https://www.linkedin.com/in/mole-robotics-47b3a9457/" target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="btn btn-primary" href="https://github.com/eisermathew-maker/mole-robotics" target="_blank" rel="noopener noreferrer">
+            Documentación / GitHub
+          </a>
+        </div>
+
+        <footer class="mini-footer">
+          Mole Robotics — Herramienta de detección y apoyo al desminado humanitario.
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior de controles -->
+  <footer class="bottom-bar">
+    <div class="progress-wrap">
+      <div class="dots" id="dots" aria-label="Indicadores de diapositiva"></div>
+      <span class="counter" id="counter">1 / 7</span>
+    </div>
+
+    <div class="bar-actions">
+      <button class="nav-arrow mode-btn" id="presentationBtn" aria-pressed="false" title="Modo presentación (tecla P)">Presentación</button>
+      <button class="nav-arrow fs-btn" id="fullscreenBtn" title="Pantalla completa (tecla F)" aria-label="Pantalla completa">⛶</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
